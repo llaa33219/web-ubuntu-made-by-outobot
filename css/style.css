@@ -1,0 +1,1363 @@
+/* === Ubuntu Web OS Stylesheet === */
+/* Yaru/Ambiance-inspired dark theme with orange accents */
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --panel-bg: #1e1e1e;
+  --panel-height: 27px;
+  --dock-width: 56px;
+  --dock-bg: rgba(30, 30, 30, 0.85);
+  --orange: #E95420;
+  --orange-dark: #c4481a;
+  --purple: #77216F;
+  --text-primary: #D3D7CF;
+  --text-secondary: #888;
+  --bg-dark: #1e1e1e;
+  --bg-darker: #161616;
+  --bg-content: #2d2d2d;
+  --border-color: #444;
+  --window-titlebar: #2d2d2d;
+  --window-bg: #1e1e1e;
+  --accent-blue: #3465A4;
+  --accent-green: #4E9A06;
+  --accent-red: #CC0000;
+  --accent-yellow: #C4A000;
+  --font-family: 'Ubuntu', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  background: #000;
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.light-theme {
+  --panel-bg: #ebebeb;
+  --dock-bg: rgba(235, 235, 235, 0.9);
+  --text-primary: #2d2d2d;
+  --text-secondary: #666;
+  --window-bg: #f5f5f5;
+  --window-titlebar: #e8e8e8;
+  --bg-content: #f0f0f0;
+  --border-color: #ccc;
+}
+
+/* ── Desktop ── */
+.desktop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+.desktop-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #2d0a3d 0%, #77216F 45%, #E95420 100%);
+  z-index: 0;
+}
+
+.desktop-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(233,84,32,0.05) 0%, transparent 50%);
+}
+
+/* ── Desktop Icons ── */
+.desktop-icons {
+  position: absolute;
+  top: 40px;
+  left: 80px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 90px;
+  transition: background 0.15s;
+}
+
+.desktop-icon:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.desktop-icon:active {
+  background: rgba(255,255,255,0.15);
+}
+
+.desktop-icon-icon {
+  font-size: 40px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.desktop-icon-label {
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+  margin-top: 4px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  word-wrap: break-word;
+  max-width: 100%;
+  line-height: 1.2;
+}
+
+/* ── Top Panel ── */
+#top-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--panel-height);
+  background: var(--panel-bg);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.3);
+  font-size: 12px;
+}
+
+.panel-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 4px;
+}
+
+.panel-center {
+  flex: 1;
+  text-align: center;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.panel-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: 4px;
+}
+
+.panel-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--font-family);
+}
+
+.panel-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.panel-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+#panel-clock-btn {
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#panel-clock-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── Calendar Popup ── */
+.calendar-popup {
+  position: fixed;
+  top: 30px;
+  right: 8px;
+  background: var(--panel-bg);
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 12px;
+  z-index: 2000;
+  min-width: 260px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cal-nav {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.cal-nav:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.cal-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.cal-day {
+  text-align: center;
+  padding: 4px;
+  font-size: 11px;
+  color: var(--text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cal-day:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.cal-day.today {
+  background: var(--orange);
+  color: #fff;
+}
+
+.cal-day.empty {
+  cursor: default;
+}
+
+/* ── Dock ── */
+.dock {
+  position: fixed;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--dock-bg);
+  border-radius: 12px;
+  padding: 6px;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.dock-item {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+  font-size: 20px;
+}
+
+.dock-item:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.dock-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+}
+
+.dock-item.active::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: var(--orange);
+  border-radius: 0 3px 3px 0;
+}
+
+.dock-separator {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 6px 8px;
+}
+
+#dock-show-apps {
+  opacity: 0.8;
+}
+
+/* ── Windows ── */
+#window-container {
+  position: fixed;
+  top: var(--panel-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  background: var(--window-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  overflow: hidden;
+  pointer-events: all;
+  display: flex;
+  flex-direction: column;
+  min-width: 250px;
+  min-height: 150px;
+  transition: box-shadow 0.15s;
+}
+
+.window-focused {
+  box-shadow: 0 12px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.1) !important;
+}
+
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  height: 32px;
+  background: var(--window-titlebar);
+  cursor: grab;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.window-titlebar:active {
+  cursor: grabbing;
+}
+
+.window-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 500;
+  overflow: hidden;
+  flex: 1;
+}
+
+.window-icon {
+  font-size: 14px;
+}
+
+.window-title-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-buttons {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.window-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: bold;
+  color: transparent;
+  transition: all 0.15s;
+  padding: 0;
+}
+
+.window-btn:hover {
+  color: rgba(0,0,0,0.5);
+}
+
+.window-btn-min {
+  background: #C4A000;
+}
+
+.window-btn-max {
+  background: #4E9A06;
+}
+
+.window-btn-close {
+  background: #CC0000;
+}
+
+.window-btn-close:hover {
+  background: #ff4444;
+}
+
+.window-content {
+  flex: 1;
+  overflow: auto;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+.window-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.window-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.window-content::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+
+/* ── Resize Handles ── */
+.resize-handle {
+  position: absolute;
+  z-index: 10;
+}
+
+.resize-n  { top: 0; left: 4px; right: 4px; height: 4px; cursor: n-resize; }
+.resize-s  { bottom: 0; left: 4px; right: 4px; height: 4px; cursor: s-resize; }
+.resize-e  { right: 0; top: 4px; bottom: 4px; width: 4px; cursor: e-resize; }
+.resize-w  { left: 0; top: 4px; bottom: 4px; width: 4px; cursor: w-resize; }
+.resize-ne { top: 0; right: 0; width: 8px; height: 8px; cursor: ne-resize; }
+.resize-nw { top: 0; left: 0; width: 8px; height: 8px; cursor: nw-resize; }
+.resize-se { bottom: 0; right: 0; width: 8px; height: 8px; cursor: se-resize; }
+.resize-sw { bottom: 0; left: 0; width: 8px; height: 8px; cursor: sw-resize; }
+
+/* ── Terminal ── */
+.terminal-content {
+  background: #1a0a2e !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.terminal-emulator {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  font-family: 'Ubuntu Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #1a0a2e;
+  color: #D3D7CF;
+}
+
+.terminal-output::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-output::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-output::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.terminal-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: #1a0a2e;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  font-family: 'Ubuntu Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+}
+
+.terminal-prompt {
+  white-space: nowrap;
+  margin-right: 4px;
+  user-select: none;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #D3D7CF;
+  font-family: 'Ubuntu Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  caret-color: #E95420;
+}
+
+/* ── Nautilus File Manager ── */
+.nautilus {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-dark);
+}
+
+.nautilus-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: #252525;
+  border-bottom: 1px solid var(--border-color);
+  gap: 8px;
+}
+
+.nautilus-nav {
+  display: flex;
+  gap: 2px;
+}
+
+.nautilus-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nautilus-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.nautilus-btn.active {
+  background: rgba(255,255,255,0.15);
+}
+
+.nautilus-pathbar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.path-part {
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.path-part:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.nautilus-view-btns {
+  display: flex;
+  gap: 2px;
+}
+
+.nautilus-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.nautilus-sidebar {
+  width: 180px;
+  background: #222;
+  border-right: 1px solid var(--border-color);
+  padding: 8px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.nautilus-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nautilus-sidebar::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 2px;
+}
+
+.nautilus-sidebar-section {
+  margin-bottom: 16px;
+}
+
+.nautilus-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.nautilus-sidebar-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.nautilus-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.nautilus-content.icon-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.nautilus-content.list-view {
+  display: block;
+}
+
+.nautilus-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  text-align: center;
+}
+
+.nautilus-item:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.nautilus-item-icon {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.nautilus-item-name {
+  font-size: 11px;
+  color: var(--text-primary);
+  word-break: break-word;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+.nautilus-list-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 80px 100px 100px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.nautilus-list-row:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.nl-icon { font-size: 16px; }
+.nl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nl-size, .nl-type, .nl-mtime { color: var(--text-secondary); font-size: 11px; }
+
+.nautilus-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  grid-column: 1 / -1;
+}
+
+.nautilus-statusbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: #252525;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ── Gedit Text Editor ── */
+.gedit {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gedit-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: #252525;
+  border-bottom: 1px solid var(--border-color);
+  gap: 4px;
+}
+
+.gedit-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--font-family);
+}
+
+.gedit-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.gedit-file-info {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.gedit-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.gedit-line-numbers {
+  background: #1a1a1a;
+  padding: 10px 8px;
+  font-family: 'Ubuntu Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: right;
+  min-width: 50px;
+  overflow-y: hidden;
+  user-select: none;
+  line-height: 1.6;
+  border-right: 1px solid #333;
+}
+
+.gedit-textarea {
+  flex: 1;
+  background: #1e1e1e;
+  color: #D3D7CF;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-family: 'Ubuntu Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  tab-size: 4;
+}
+
+.gedit-statusbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: #252525;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ── Calculator ── */
+.calculator {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+}
+
+.calc-display {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 28px;
+  text-align: right;
+  font-family: 'Ubuntu Mono', 'Cascadia Code', monospace;
+  color: #D3D7CF;
+  margin-bottom: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  flex: 1;
+}
+
+.calc-btn {
+  padding: 14px 0;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-family);
+  transition: all 0.1s;
+}
+
+.digit-btn {
+  background: #3a3a3a;
+  color: #D3D7CF;
+}
+
+.digit-btn:hover {
+  background: #4a4a4a;
+}
+
+.digit-btn:active {
+  background: #555;
+}
+
+.op-btn {
+  background: #333;
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.op-btn:hover {
+  background: #444;
+}
+
+.op-btn:active {
+  background: #555;
+}
+
+/* ── Settings ── */
+.settings {
+  display: flex;
+  height: 100%;
+}
+
+.settings-sidebar {
+  width: 180px;
+  background: #222;
+  border-right: 1px solid var(--border-color);
+  padding: 8px;
+  flex-shrink: 0;
+}
+
+.settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.settings-nav-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.settings-nav-item.active {
+  background: rgba(233,84,32,0.15);
+  color: var(--orange);
+}
+
+.settings-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.settings-content h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.settings-group {
+  margin-bottom: 20px;
+}
+
+.settings-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.settings-group select, .settings-group input {
+  background: #333;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 13px;
+  outline: none;
+}
+
+.settings-group select:focus, .settings-group input:focus {
+  border-color: var(--orange);
+}
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.wallpaper-option {
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.wallpaper-option:hover {
+  border-color: rgba(255,255,255,0.3);
+}
+
+.wallpaper-option.selected {
+  border-color: var(--orange);
+  box-shadow: 0 0 8px rgba(233,84,32,0.4);
+}
+
+/* ── System Monitor ── */
+.sysmon {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sysmon-tabs {
+  display: flex;
+  background: #252525;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sysmon-tab {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-family);
+  border-bottom: 2px solid transparent;
+}
+
+.sysmon-tab.active {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+.sysmon-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.sysmon-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sysmon-stat {
+  background: #252525;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.sysmon-stat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.sysmon-stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.sysmon-bar {
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sysmon-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s;
+}
+
+.sysmon-bar-fill.cpu { background: #4E9A06; }
+.sysmon-bar-fill.mem { background: #3465A4; }
+.sysmon-bar-fill.swap { background: #C4A000; }
+
+.sysmon-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.sysmon-table th {
+  text-align: left;
+  padding: 6px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid #333;
+}
+
+.sysmon-table td {
+  padding: 5px 6px;
+  color: var(--text-primary);
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.sysmon-statusbar {
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: #252525;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ── Clock App ── */
+.clock-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.clock-analog {
+  margin-bottom: 16px;
+}
+
+.clock-svg {
+  width: 180px;
+  height: 180px;
+}
+
+.clock-digital {
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--text-primary);
+  font-family: 'Ubuntu Mono', monospace;
+  margin-bottom: 4px;
+}
+
+.clock-date {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.clock-calendar {
+  width: 100%;
+  max-width: 280px;
+}
+
+.clock-month-header {
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.clock-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.clock-cal-header {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-secondary);
+  padding: 4px;
+}
+
+.clock-cal-day {
+  text-align: center;
+  padding: 4px;
+  font-size: 11px;
+  color: var(--text-primary);
+  border-radius: 4px;
+}
+
+.clock-cal-today {
+  background: var(--orange);
+  color: #fff;
+}
+
+/* ── Notification ── */
+.notification {
+  position: fixed;
+  top: 36px;
+  right: 16px;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #333;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  min-width: 280px;
+  max-width: 380px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100px); opacity: 0; }
+}
+
+.notification-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.notification-body {
+  flex: 1;
+}
+
+.notification-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.notification-message {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px;
+}
+
+/* ── Context Menu ── */
+.context-menu {
+  position: fixed;
+  z-index: 5000;
+  background: #2d2d2d;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 4px;
+  min-width: 180px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.context-menu-item {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.context-menu-item:hover {
+  background: rgba(233,84,32,0.15);
+  color: var(--orange);
+}
+
+.context-menu-separator {
+  height: 1px;
+  background: #444;
+  margin: 4px 8px;
+}
+
+/* ── Apps Overlay ── */
+.apps-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apps-overlay-content {
+  background: #2d2d2d;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 680px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.apps-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.apps-grid-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* ── Activities Button ── */
+#activities-btn {
+  font-weight: 600;
+}
+
+/* ── Responsive Adjustments ── */
+@media (max-width: 768px) {
+  .dock {
+    left: 4px;
+    padding: 4px;
+    gap: 1px;
+    border-radius: 8px;
+  }
+  
+  .dock-item {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  .desktop-icons {
+    left: 60px;
+  }
+  
+  .nautilus-sidebar {
+    display: none;
+  }
+}

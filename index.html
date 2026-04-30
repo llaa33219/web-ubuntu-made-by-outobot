@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ubuntu Web OS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Inline critical styles */
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  </style>
+</head>
+<body>
+  
+  <!-- Desktop Background -->
+  <div class="desktop">
+    <div class="desktop-background"></div>
+    
+    <!-- Desktop Icons -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" data-action="files" data-path="/home/user">
+        <div class="desktop-icon-icon">📁</div>
+        <div class="desktop-icon-label">Home</div>
+      </div>
+      <div class="desktop-icon" data-action="trash">
+        <div class="desktop-icon-icon">🗑️</div>
+        <div class="desktop-icon-label">Trash</div>
+      </div>
+      <div class="desktop-icon" data-action="files" data-path="/home/user/Documents">
+        <div class="desktop-icon-icon">📄</div>
+        <div class="desktop-icon-label">Documents</div>
+      </div>
+      <div class="desktop-icon" data-action="terminal">
+        <div class="desktop-icon-icon">💻</div>
+        <div class="desktop-icon-label">Terminal</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Top Panel -->
+  <div id="top-panel">
+    <div class="panel-left">
+      <button class="panel-btn" id="activities-btn" title="Activities">Activities</button>
+      <span class="panel-center">Ubuntu Web OS</span>
+    </div>
+    <div class="panel-right" id="panel-indicators">
+      <span class="panel-indicator" title="Network">📶</span>
+      <span class="panel-indicator" title="Sound" style="cursor:pointer">🔊</span>
+      <span class="panel-indicator" title="Battery">🔋</span>
+      <div id="panel-clock-btn">
+        <span id="panel-date"></span>
+        <span id="panel-clock"></span>
+      </div>
+      <button class="panel-btn" title="System" style="font-size:14px;">⏻</button>
+    </div>
+  </div>
+  
+  <!-- Dock (Launcher) -->
+  <div class="dock" id="dock">
+    <div class="dock-item" data-app="firefox" title="Firefox Web Browser">🦊</div>
+    <div class="dock-item" data-app="files" title="Files">📁</div>
+    <div class="dock-item" data-app="terminal" title="Terminal">💻</div>
+    <div class="dock-item" data-app="editor" title="Text Editor">📝</div>
+    <div class="dock-item" data-app="settings" title="Settings">⚙️</div>
+    <div class="dock-item" data-app="software" title="Ubuntu Software">📦</div>
+    <div class="dock-separator"></div>
+    <div class="dock-item" data-app="monitor" title="System Monitor">📊</div>
+    <div class="dock-item" data-app="help" title="Ubuntu Help">📖</div>
+    <div class="dock-item" id="dock-show-apps" title="Show Applications">⊞</div>
+  </div>
+  
+  <!-- Window Container -->
+  <div id="window-container"></div>
+  
+  <!-- Scripts -->
+  <script src="js/filesystem.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/window-manager.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>
